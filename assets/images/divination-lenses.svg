@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 350">
-  <title>六つの占術と三つの縄</title>
+  <title>三つの縄と陰陽五行</title>
   <desc>時の縄、星の縄、名の縄を相談の問いに照らし合わせて結びます。陰陽五行は解釈を補う共通理論です。</desc>
   <defs>
     <linearGradient id="panel" x2="0" y2="1">
@@ -26,8 +26,7 @@
     <g fill="#fff1d9">
       <text x="102" y="96">四柱推命</text>
       <text x="102" y="132">九星気学</text>
-      <text x="300" y="96">西洋占星術</text>
-      <text x="300" y="132">宿曜占星術</text>
+      <text x="300" y="114">西洋占星術</text>
       <text x="498" y="96">姓名判断</text>
       <text x="498" y="132">言霊学</text>
       <text x="300" y="252" font-weight="bold">相談の問いに結ぶ</text>
