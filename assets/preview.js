@@ -65,7 +65,7 @@ function jump(){
 root.hidden=false;choose(book);fit();
 new ResizeObserver(fit).observe(root);
 window.addEventListener('resize',()=>{const b=root.getBoundingClientRect();fit();if(b.top<innerHeight/2&&b.bottom>innerHeight/2)center()});
-window.addEventListener('load',jump);
+window.addEventListener('load',()=>{jump();document.fonts.ready.then(()=>requestAnimationFrame(()=>requestAnimationFrame(jump))) });
 window.addEventListener('hashchange',jump);
 document.querySelectorAll('a[href="#samples"],a[href="./divination.html#samples"]').forEach(a=>a.addEventListener('click',e=>{
  if(e.ctrlKey||e.metaKey||e.shiftKey)return;

@@ -24,3 +24,4 @@
  #preview .tools{flex-wrap:wrap;justify-content:space-around}
  #preview select{flex-basis:100%}
 }
+html:has(#preview:target),html:has(#samples:target){scroll-behavior:auto;scroll-padding-top:0}
