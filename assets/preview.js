@@ -7,7 +7,10 @@ let book='general',scale=1,start=null;
 const pages={general:1,individual:1};
 function zoom(step){
  scale=step?Math.max(1,Math.min(3,scale+step*.5)):1;
- img.style.width=scale*100+'%';
+ root.classList.toggle('magnified',scale>1);
+ fit();
+ img.style.height='auto';
+ if(scale===1)sheet.scrollTo(0,0);
  get('[data-zoom="0"]').textContent=scale*100+'%';
  get('[data-zoom="-1"]').disabled=scale===1;
  get('[data-zoom="1"]').disabled=scale===3;
@@ -45,5 +48,33 @@ sheet.addEventListener('touchend',e=>{
  if(Math.abs(dx)>55&&Math.abs(dx)>2*Math.abs(dy))show(pages[book]+(dx<0?1:-1));
  start=null;
 },{passive:true});
-choose(book);root.hidden=false;
+function fit(){
+ const side=getComputedStyle(root).display==='grid';
+ const controls=side?0:get('.books').offsetHeight+get('.tools').offsetHeight+get('.turn').offsetHeight;
+ const h=Math.max(80,window.innerHeight-controls-48);
+ const width=Math.min(sheet.clientWidth,Math.floor(h*1340/1895));
+ root.style.setProperty('--page-height',Math.ceil(width*1895/1340)+'px');
+ img.style.width=Math.floor(width*scale)+'px';
+}
+function center(){
+ root.scrollIntoView({block:'center',behavior:'instant'});
+}
+function jump(){
+ if(['#samples','#preview'].includes(location.hash)){fit();center()}
+}
+root.hidden=false;choose(book);fit();
+new ResizeObserver(fit).observe(root);
+window.addEventListener('resize',()=>{const b=root.getBoundingClientRect();fit();if(b.top<innerHeight/2&&b.bottom>innerHeight/2)center()});
+window.addEventListener('load',jump);
+window.addEventListener('hashchange',jump);
+document.querySelectorAll('a[href="#samples"],a[href="./divination.html#samples"]').forEach(a=>a.addEventListener('click',e=>{
+ if(e.ctrlKey||e.metaKey||e.shiftKey)return;
+ e.preventDefault();history.pushState(null,'','#preview');center()
+}));
+root.addEventListener('click',e=>{
+ if(e.target.closest('button')){
+ const b=root.getBoundingClientRect();
+ if(b.top<0||b.bottom>innerHeight)center()
+ }
+});
 })();

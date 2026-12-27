@@ -7,8 +7,20 @@
 #preview button{min-height:42px;min-width:38px;padding:5px;color:inherit}
 #preview button:disabled{opacity:.38;cursor:default}
 #preview select{min-width:0;flex:1;background:transparent;border:none;font:inherit;color:inherit;height:40px}
-#preview .sheet{overflow:auto;max-height:64svh;scrollbar-width:thin}
-#preview img{max-width:none;aspect-ratio:1340/1895;background:white}
+#preview .sheet{overflow:auto;height:var(--page-height);scrollbar-width:thin}
+#preview img{display:block;margin:auto;max-width:none;aspect-ratio:1340/1895;background:white}
 #preview output{font:16px Georgia;letter-spacing:.1em}
 #preview .turn button{padding-inline:14px}
 @media(max-width:600px){#preview{font-size:14px}#preview select{font-size:16px}}
+
+#preview{scroll-margin-top:0}
+#preview .sheet{overscroll-behavior:contain}
+#preview:not(.magnified) .sheet{overflow:hidden;touch-action:pan-y pinch-zoom}
+@media(max-height:540px) and (min-width:540px){
+ #preview:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 212px;grid-template-rows:auto auto auto;align-items:center}
+ #preview .sheet{grid-area:1/1/4/2}
+ #preview .books,#preview .tools,#preview .turn{grid-column:2;align-self:stretch}
+ #preview .books{font-size:13px}
+ #preview .tools{flex-wrap:wrap;justify-content:space-around}
+ #preview select{flex-basis:100%}
+}
